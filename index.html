@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>100er-Liste lernen</title>
+  <meta name="description" content="Die 100er-Liste mit Eselsbrücken und Quiz lernen.">
+  <meta name="theme-color" content="#173f8a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="100er-Liste">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="view" tabindex="-1"></main>
+  <nav aria-label="Hauptmenü">
+    <a href="#/haus">Haus</a>
+    <a href="#/lernen">Lernen</a>
+    <a href="#/quiz">Quiz</a>
+    <a href="#/mehr">Mehr</a>
+  </nav>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <noscript>Diese App braucht JavaScript.</noscript>
+  <script src="data.js"></script>
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

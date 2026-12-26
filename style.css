@@ -1,0 +1,130 @@
+/* Leitmotiv: emaillierte Hausnummern und ein Haus, dessen Fenster nach und nach leuchten. */
+:root {
+  color-scheme: light dark;
+  --bg: #e9eef3; --surface: #fff; --ink: #17212e; --muted: #536173; --line: #c6d0db;
+  --enamel: #173f8a; --action: #173f8a; --on-action: #fff;
+  --lit: #ffc93c; --good: #176b43; --bad: #b3261e;
+  --wall: #26354a; --wall-line: #3b4d66; --window: #111b29;
+  --sign: "DIN Alternate", Bahnschrift, "Roboto Condensed", "Arial Narrow", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #10171f; --surface: #1a242f; --ink: #e8edf3; --muted: #a3b0bf; --line: #344250;
+    --action: #9dbdff; --on-action: #0c1c3d; --good: #72d3a0; --bad: #ff9d94;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 1.0625rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+}
+main { max-width: 38rem; margin: 0 auto; padding: calc(1.25rem + env(safe-area-inset-top)) 1rem 1rem; outline: 0; }
+h1 { font: 700 1.9rem/1.15 var(--sign); margin: 0 0 .5rem; text-wrap: balance; }
+h2 { font: 700 1.25rem/1.2 var(--sign); margin: 0 0 .5rem; }
+p { margin: 0 0 .75rem; }
+.lead { color: var(--muted); }
+:focus-visible { outline: 3px solid var(--lit); outline-offset: 2px; }
+
+nav {
+  position: fixed; inset: auto 0 0; z-index: 2; display: flex; justify-content: center;
+  background: var(--surface); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom);
+}
+nav a {
+  flex: 1; max-width: 9.5rem; text-align: center; padding: 1rem .25rem .9rem; color: var(--muted);
+  text-decoration: none; font-weight: 600; border-top: 3px solid transparent; margin-top: -1px;
+}
+nav a[aria-current] { color: var(--action); border-color: var(--action); }
+
+.button {
+  display: inline-block; min-height: 3rem; padding: .7rem 1.25rem; border: 2px solid var(--action); border-radius: .5rem;
+  background: var(--action); color: var(--on-action); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
+}
+.button.quiet { background: transparent; color: var(--action); }
+.button.danger { background: transparent; color: var(--bad); border-color: var(--bad); }
+.button:disabled { opacity: .45; cursor: not-allowed; }
+.link {
+  border: 0; background: none; padding: .5rem 0; margin-right: 1rem; font: inherit; font-size: .95rem;
+  color: var(--action); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; text-align: left;
+}
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
+
+/* Hausnummernschild */
+.plate {
+  display: inline-grid; place-items: center; flex: none; width: 3.6rem; height: 3rem; border-radius: .45rem;
+  background: var(--enamel); color: #fff; border: 2px solid var(--enamel); box-shadow: inset 0 0 0 2px #fff;
+  font: 700 1.6rem/1 var(--sign); font-variant-numeric: tabular-nums;
+}
+.plate.small { width: 2.9rem; height: 2.4rem; font-size: 1.25rem; }
+.plate.big { width: 11rem; height: 8.5rem; font-size: 5.5rem; border-width: 4px; border-radius: 1rem; box-shadow: inset 0 0 0 4px #fff; }
+.icon { margin-right: .5rem; }
+
+/* Haus */
+.intro { margin-bottom: 1.5rem; }
+.roof { height: 3.25rem; background: #a53a2c; clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%); }
+.house { margin-bottom: 1rem; }
+.floor {
+  display: grid; grid-template-columns: 7.2rem 1fr; gap: .75rem; align-items: center; margin: 0 .75rem; padding: .7rem .8rem;
+  background: var(--wall); color: #fff; text-decoration: none; border-bottom: 2px solid var(--wall-line);
+}
+.floor:hover { background: var(--wall-line); }
+.floor-name { font-weight: 600; font-size: .98rem; line-height: 1.25; }
+.floor-name small { display: block; font-weight: 400; color: #b9c6d6; }
+.windows { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; }
+.windows i { height: 1.35rem; background: var(--window); border-radius: 2px; }
+.windows .dim { background: linear-gradient(to top, #b98a1d 35%, var(--window) 35%); }
+.windows .lit { background: var(--lit); }
+
+/* Lernen */
+.tabs { position: relative; display: flex; gap: .5rem; overflow-x: auto; margin: 0 -1rem 1.25rem; padding: .25rem 1rem .5rem; scrollbar-width: none; }
+.tabs a { flex: none; padding: .55rem .9rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--surface); color: var(--ink); text-decoration: none; }
+.tabs a[aria-current] { background: var(--action); color: var(--on-action); border-color: var(--action); }
+.switch { display: inline-flex; align-items: center; gap: .6rem; padding: .5rem 0; margin-bottom: .5rem; }
+input[type=checkbox], input[type=radio] { width: 1.25rem; height: 1.25rem; accent-color: var(--action); margin: 0; flex: none; }
+.cards { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: .75rem; }
+.card { display: flex; gap: 1rem; padding: 1rem; align-items: flex-start; }
+.card + .card { border-top: 1px solid var(--line); }
+.card-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.card strong { font-size: 1.2rem; }
+.card p { margin: .15rem 0 0; }
+.cover { flex: 1; min-height: 3rem; border: 2px dashed var(--line); border-radius: .5rem; background: none; color: var(--muted); font: inherit; cursor: pointer; }
+
+/* Quiz */
+fieldset { border: 0; padding: 0; margin: 0 0 1.25rem; min-width: 0; }
+legend { font-weight: 700; padding: 0; margin-bottom: .5rem; }
+.choices { display: flex; flex-wrap: wrap; gap: .5rem; }
+.choice { display: inline-flex; align-items: center; gap: .5rem; padding: .6rem .8rem; background: var(--surface); border: 1px solid var(--line); border-radius: .5rem; cursor: pointer; }
+.choice:has(:checked) { border-color: var(--action); box-shadow: inset 0 0 0 1px var(--action); }
+.run-head { display: flex; align-items: center; gap: .75rem; margin-bottom: 1rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.run-head .link { margin: 0; }
+progress { flex: 1; min-width: 0; height: .6rem; accent-color: var(--action); }
+.question { display: grid; justify-items: center; gap: .9rem; }
+.question > label { color: var(--muted); }
+.big-word { font: 700 2rem/1.2 var(--sign); text-align: center; padding: 1.5rem 0; overflow-wrap: anywhere; }
+#answer, textarea {
+  width: 100%; padding: .75rem .9rem; font: inherit; font-size: 1.2rem; color: var(--ink);
+  background: var(--surface); border: 2px solid var(--muted); border-radius: .5rem;
+}
+#answer { text-align: center; }
+.question .actions { margin: 0; width: 100%; }
+.question .actions .button:first-child { flex: 1; }
+.feedback { width: 100%; }
+.feedback:empty { display: none; }
+.feedback p { margin: .4rem 0 0; }
+.feedback.good, .feedback.bad { padding: .9rem 1rem; background: var(--surface); border: 2px solid var(--good); border-radius: .75rem; }
+.feedback.bad { border-color: var(--bad); }
+.feedback .verdict { margin: 0 0 .5rem; font-weight: 700; color: var(--good); }
+.feedback.bad .verdict { color: var(--bad); }
+.clue { text-align: center; }
+.solution { display: flex; align-items: center; gap: .75rem; font-size: 1.2rem; }
+
+/* Mehr und Dialog */
+section { padding: 1.25rem 0; border-top: 1px solid var(--line); }
+.status:empty { display: none; }
+.status { font-weight: 600; }
+dialog { width: min(32rem, calc(100% - 2rem)); padding: 1.25rem; border: 1px solid var(--line); border-radius: .75rem; background: var(--surface); color: var(--ink); }
+dialog::backdrop { background: rgb(10 18 30 / .6); }
+dialog label { display: block; margin-bottom: .35rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chip { padding: .4rem .7rem; border: 1px solid var(--line); border-radius: .5rem; background: none; color: inherit; font: inherit; cursor: pointer; }
