@@ -62,13 +62,14 @@
   // ---------- Haus (Übersicht) ----------
   function viewHouse() {
     const known = ITEMS.filter(isKnown).length;
-    const started = Object.keys(state.levels).length > 0;
+    const learning = ITEMS.filter(it => level(it) && !isKnown(it)).length;
+    const started = known + learning > 0;
     show(
       h('header', { class: 'intro' },
         h('h1', {}, 'Die 100er-Liste'),
         h('p', {}, started
-          ? `${known} von 100 Begriffen sitzen. Jedes helle Fenster ist einer davon.`
-          : 'Jeder Begriff ist ein Fenster. Es leuchtet, sobald er sitzt. Fang ganz unten mit der Baumliste an.'),
+          ? `${known} von 100 Begriffen gelernt, ${learning} angefangen. Als gelernt zählt ein Begriff, wenn du ihn im Quiz zweimal hintereinander ohne Tipp gewusst hast. Dann leuchtet sein Fenster.`
+          : 'Jeder Begriff ist ein Fenster. Es leuchtet, sobald du ihn gelernt hast. Fang ganz unten mit der Baumliste an.'),
         h('a', { class: 'button', href: started ? '#/quiz' : '#/lernen/0' }, started ? 'Quiz starten' : 'Baumliste lernen')),
       h('div', { class: 'house' },
         h('div', { class: 'roof', 'aria-hidden': 'true' }),
@@ -76,7 +77,8 @@
           const items = itemsOf(room);
           return h('a', { class: 'floor', href: `#/lernen/${room.id}` },
             h('span', { class: 'floor-name' }, room.name,
-              h('small', {}, `${items.filter(isKnown).length} von ${items.length}`)),
+              h('small', {}, `Zahlen ${String(room.from).padStart(2, '0')}–${room.to}`),
+              h('small', {}, `${items.filter(isKnown).length} von ${items.length} gelernt`)),
             h('span', { class: 'windows', 'aria-hidden': 'true' },
               items.map(it => h('i', { class: isKnown(it) ? 'lit' : level(it) ? 'dim' : '' }))));
         })),

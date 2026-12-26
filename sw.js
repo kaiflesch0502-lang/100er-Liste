@@ -1,6 +1,6 @@
 // Bei jeder Änderung an der App die Versionsnummer erhöhen, sonst sehen Nutzer den alten Stand.
 const PREFIX = 'hunderter-liste-';
-const CACHE = PREFIX + '1';
+const CACHE = PREFIX + '3';
 const FILES = ['./', 'index.html', 'style.css', 'data.js', 'logic.js', 'app.js', 'manifest.webmanifest',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 
